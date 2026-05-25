@@ -777,6 +777,53 @@ export default function App() {
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume;
   }, [audioEnabled, volume]);
+
+  // Media Session API for Background Playback
+  useEffect(() => {
+    if ('mediaSession' in navigator && fullState.current_metrics.ambientTheme) {
+      const theme = fullState.current_metrics.ambientTheme;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'Kaspa Galaxy Station',
+        artist: `${theme.vibe} (${theme.season})`,
+        album: 'Interstellar_Station',
+        artwork: [
+          { src: '/icon.svg', sizes: '512x512', type: 'image/svg+xml' }
+        ]
+      });
+
+      const audio = audioRef.current;
+      if (audio) {
+        const updateState = () => {
+          if ('setPositionState' in navigator.mediaSession) {
+            navigator.mediaSession.setPositionState({
+              duration: audio.duration || 0,
+              playbackRate: audio.playbackRate,
+              position: audio.currentTime
+            });
+          }
+        };
+
+        audio.addEventListener('play', () => navigator.mediaSession.playbackState = 'playing');
+        audio.addEventListener('pause', () => navigator.mediaSession.playbackState = 'paused');
+        audio.addEventListener('timeupdate', updateState);
+
+        navigator.mediaSession.setActionHandler('play', () => {
+          audio.play();
+          setAudioEnabled(true);
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          audio.pause();
+          setAudioEnabled(false);
+        });
+
+        return () => {
+          audio.removeEventListener('timeupdate', updateState);
+          navigator.mediaSession.setActionHandler('play', null);
+          navigator.mediaSession.setActionHandler('pause', null);
+        };
+      }
+    }
+  }, [fullState.current_metrics.ambientTheme]);
   
   // Auto Tour Orchestration
   const tourSequence = useMemo(() => {
