@@ -12,7 +12,7 @@ export default defineConfig(({ mode, command }) => {
   return {
     base: '/',
     build: {
-      outDir: 'build',
+      outDir: 'dist',
       emptyOutDir: true,
     },
     plugins: [

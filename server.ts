@@ -246,7 +246,7 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.resolve(__dirname, "build");
+    const distPath = path.resolve(__dirname, "dist");
     app.use(express.static(distPath));
 
     app.get("/release/kaspa-galaxy-station.apk", (req, res) => {

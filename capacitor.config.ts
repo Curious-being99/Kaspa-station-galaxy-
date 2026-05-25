@@ -3,7 +3,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 const config: CapacitorConfig = {
   appId: 'com.kaspa.galaxystation',
   appName: 'Kaspa Galaxy Station',
-  webDir: 'build',
+  webDir: 'dist',
   server: {
     androidScheme: 'https'
   },

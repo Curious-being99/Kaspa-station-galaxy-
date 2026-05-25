@@ -1,26 +1,14 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="128" fill="#020205"/>
+  <rect width="512" height="512" fill="#020205"/>
   <defs>
-    <radialGradient id="grad1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
-      <stop offset="0%" style="stop-color:#0E1A2B;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#020205;stop-opacity:1" />
-    </radialGradient>
     <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#70C7BA;stop-opacity:1" />
       <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
     </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="12" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
   </defs>
-  <rect width="512" height="512" rx="128" fill="url(#grad1)"/>
-  
-  <!-- Outer Cosmic Ring -->
-  <circle cx="256" cy="256" r="220" stroke="url(#logoGrad)" stroke-width="2" stroke-opacity="0.1" fill="none" />
   
   <!-- Stylized X (Galaxy Station Symbol) -->
-  <g filter="url(#glow)">
+  <g>
     <path d="M140 140L372 372" stroke="url(#logoGrad)" stroke-width="48" stroke-linecap="round" />
     <path d="M372 140L140 372" stroke="url(#logoGrad)" stroke-width="48" stroke-linecap="round" />
     
@@ -33,8 +21,4 @@
     <circle cx="372" cy="140" r="16" fill="white" />
     <circle cx="140" cy="372" r="16" fill="white" />
   </g>
-
-  <!-- Connection Threads -->
-  <path d="M256 140V372" stroke="#70C7BA" stroke-width="2" stroke-opacity="0.2" stroke-dasharray="10 10" />
-  <path d="M140 256H372" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.2" stroke-dasharray="10 10" />
 </svg>

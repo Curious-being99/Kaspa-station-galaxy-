@@ -1,6 +1,6 @@
 {
   "name": "Kaspa Galaxy Station",
   "description": "Kaspa Galaxy Station is a high-fidelity 3D mission control center for the Kaspa BlockDAG network. It features real-time mainnet telemetry, Neural Uplink AI intelligence, Resonance Stability monitoring, and professional market analytics through an immersive, notch-adaptive sci-fi interface. Experience the fastest decentralized PoW network in a stellar visualization.",
-  "requestFramePermissions": [],
-  "majorCapabilities": []
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
