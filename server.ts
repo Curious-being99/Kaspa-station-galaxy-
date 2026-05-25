@@ -84,7 +84,9 @@ async function startServer() {
             content: `You are the Kaspa Galaxy Station AI. Analyze telemetry and news.
             Generate EXACTLY 4 mission insights (Type: PREDICTIVE, ANOMALY, STREET_INTEL, PROTOCOL_ALERT).
             Tone: High-fidelity mission control. JSON format: { "insights": [...] }.
-            Insight object fields: type, signal (tag), confidence (0-1), description, source_node.`
+            CRITICAL: Every field in the insight object MUST be a plain string. 
+            DO NOT nested objects in description, signal, or source_node.
+            If you have structured data for a node, flatten it into the description string.`
           },
           {
             role: "user",

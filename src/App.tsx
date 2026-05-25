@@ -33,6 +33,13 @@ interface StationState {
   current_metrics: KaspaMetrics;
 }
 
+const renderSafety = (val: any) => {
+  if (typeof val === 'object' && val !== null) {
+    return JSON.stringify(val);
+  }
+  return val;
+};
+
 function NeuralInsightCard({ insight, idx }: { insight: AIInsight, idx: number }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -56,7 +63,7 @@ function NeuralInsightCard({ insight, idx }: { insight: AIInsight, idx: number }
            {insight.type === 'ANOMALY' ? <AlertTriangle className="w-2 h-2 text-amber-500" /> :
             insight.type === 'PREDICTIVE' ? <TrendingUp className="w-2 h-2 text-blue-500" /> :
             <Activity className="w-2 h-2 text-emerald-500" />}
-           <span className="text-[7px] text-white/70 font-bold tracking-widest uppercase">{insight.signal}</span>
+           <span className="text-[7px] text-white/70 font-bold tracking-widest uppercase">{renderSafety(insight.signal)}</span>
         </div>
         <div className="text-[6px] text-white/10 font-mono">
           {isExpanded ? '[-]' : '[+]'}
@@ -72,10 +79,10 @@ function NeuralInsightCard({ insight, idx }: { insight: AIInsight, idx: number }
             className="overflow-hidden"
           >
             <p className="text-[8px] text-white/60 leading-tight font-sans pt-1 mt-0.5 border-t border-white/5 italic">
-              {insight.description}
+              {renderSafety(insight.description)}
             </p>
             <div className="flex justify-between items-center mt-1 opacity-30">
-              <span className="text-[5px] text-blue-400 uppercase tracking-tighter">NODE: {insight.source_node}</span>
+              <span className="text-[5px] text-blue-400 uppercase tracking-tighter">NODE: {renderSafety(insight.source_node)}</span>
               <span className="text-[5px] text-white/40 uppercase tracking-tighter">CONF: {(insight.confidence * 100).toFixed(0)}%</span>
             </div>
           </motion.div>
@@ -118,7 +125,7 @@ function NeuralNetworkOverlay({ insights, isSyncing, isCollapsed, onToggle }: { 
               )}
 
               {insights.map((insight, idx) => (
-                <NeuralInsightCard key={`${insight.signal}-${idx}`} insight={insight} idx={idx} />
+                <NeuralInsightCard key={idx} insight={insight} idx={idx} />
               ))}
             </motion.div>
           )}
@@ -178,7 +185,7 @@ function MasterDetailsPanel({ data, subType, typeColor, stats, agentData, fullSt
       <div className="flex justify-between items-center border-b border-white/10 pb-1 md:pb-2">
         <div className="flex flex-col text-left">
           <span className={`text-[6px] md:text-[8px] ${typeColor === 'blue' ? 'text-blue-300' : 'text-emerald-300'} font-mono tracking-[0.2em] uppercase font-bold`}>{subType}</span>
-          <span className={`text-[8px] md:text-[14px] text-white tracking-[0.05em] font-black uppercase`}>{(data.title || data.label || "").replace(/_/g, ' ')}</span>
+          <span className={`text-[8px] md:text-[14px] text-white tracking-[0.05em] font-black uppercase`}>{renderSafety(data.title || data.label || "").replace(/_/g, ' ')}</span>
         </div>
         <button 
           onClick={(e) => { 
@@ -194,12 +201,12 @@ function MasterDetailsPanel({ data, subType, typeColor, stats, agentData, fullSt
 
       <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar flex flex-col gap-2 md:gap-4">
         <div className="text-[8px] md:text-[14px] text-white/80 font-medium leading-[1.3]">
-          {data.desc}
+          {renderSafety(data.desc)}
         </div>
         
         {/* Compact Details on Mobile */}
         <div className="text-[7.5px] md:text-[13px] text-blue-200/60 font-light bg-blue-500/5 p-1.5 md:p-3 rounded border border-blue-500/10 italic">
-          "{data.details}"
+          "{renderSafety(data.details)}"
         </div>
 
         {/* Technical Specs Table (Hidden on mobile to save critical space) */}
@@ -209,8 +216,8 @@ function MasterDetailsPanel({ data, subType, typeColor, stats, agentData, fullSt
             <div className="grid grid-cols-1 gap-1">
               {data.specs.map((spec: any, idx: number) => (
                 <div key={idx} className="flex justify-between items-center text-[10px] md:text-[11px] font-mono py-1.5 border-b border-white/5 last:border-0 uppercase">
-                  <span className="text-white/40">{spec.key}</span>
-                  <span className="text-white font-bold">{spec.value}</span>
+                  <span className="text-white/40">{renderSafety(spec.key)}</span>
+                  <span className="text-white font-bold">{renderSafety(spec.value)}</span>
                 </div>
               ))}
             </div>
@@ -238,8 +245,8 @@ function MasterDetailsPanel({ data, subType, typeColor, stats, agentData, fullSt
              <div className="flex flex-col gap-2 overflow-y-auto custom-scrollbar pr-1">
                 {fullState.current_metrics.transactions.map((tx: any, idx: number) => (
                   <div key={idx} className="flex justify-between items-center text-[10px] md:text-[10px] font-mono border-b border-white/5 pb-1.5 last:border-0">
-                    <span className="text-white/40 truncate w-32">{tx.hash.substring(0, 16)}...</span>
-                    <span className="text-emerald-400 font-bold">{tx.amount} KAS</span>
+                    <span className="text-white/40 truncate w-32">{renderSafety(tx.hash).substring(0, 16)}...</span>
+                    <span className="text-emerald-400 font-bold">{renderSafety(tx.amount)} KAS</span>
                   </div>
                 ))}
              </div>
@@ -263,7 +270,7 @@ function MasterDetailsPanel({ data, subType, typeColor, stats, agentData, fullSt
             <span className={`text-[10px] md:text-[12px] ${stats && stats.confidence === 0 ? 'text-red-400' : 'text-blue-400'} font-mono block uppercase font-bold truncate`}>
                {data.planet === 'Earth' ? `${(agentData?.realMetrics?.tps || fullState?.current_metrics?.tps || 0.1).toFixed(1)} TPS` : 
                 (data.planet === 'Mars' ? `${(fullState?.current_metrics?.hashrate/1000 || 0).toFixed(1)} PH/s` : 
-                (data.status || (stats && stats.confidence === 0 ? 'Offline' : 'Active')))}
+                renderSafety(data.status || (stats && stats.confidence === 0 ? 'Offline' : 'Active')))}
             </span>
           </div>
         </div>
@@ -901,14 +908,14 @@ export default function App() {
       if (document.visibilityState === 'visible') {
         fetchTelemetry();
       }
-    }, 120000); 
+    }, 30000); 
     
     return () => clearInterval(orchestratorPoll);
   }, [fetchTelemetry]);
 
   // Sync News & AI Intelligence (Balanced Visual Feedback)
   const [lastAiSyncTime, setLastAiSyncTime] = useState(0);
-  const AI_SYNC_COOLDOWN = 600000; // 10 minutes session cooldown for AI insights to respect TPD limits
+  const AI_SYNC_COOLDOWN = 30000; // 30 seconds session cooldown for more responsive neural updates
 
   const heuristicNewsStr = JSON.stringify(fullState?.current_metrics?.heuristicNews || []);
   useEffect(() => {

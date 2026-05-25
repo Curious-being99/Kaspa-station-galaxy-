@@ -78,20 +78,20 @@ define(['./workbox-5a5d9309'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
-    "url": "registerSW.js",
-    "revision": "1872c500de691dce40960bb85481de07"
-  }, {
     "url": "index.html",
-    "revision": "16b5e2d2282f4abb73627fb5a3628a6e"
+    "revision": "e59aeeab4c3a62fe6b5622c5950e835a"
   }, {
-    "url": "assets/index-Ll6AXWaj.js",
+    "url": "assets/workbox-window.prod.es5-BIl4cyR9.js",
     "revision": null
   }, {
-    "url": "assets/index-DI4bzets.css",
+    "url": "assets/index-DLBS0fky.css",
+    "revision": null
+  }, {
+    "url": "assets/index-CfWVkMut.js",
     "revision": null
   }, {
     "url": "icon.svg",
-    "revision": "5223dce15a1eafa17cc2acbd1c429c38"
+    "revision": "69ad6cc0365d3a44b4e43d6d66771368"
   }, {
     "url": "manifest.webmanifest",
     "revision": "a9fe515791eb2f8ae2da03d42c79822a"
