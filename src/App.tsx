@@ -854,18 +854,27 @@ export default function App() {
       if (document.visibilityState === 'visible') {
         fetchTelemetry();
       }
-    }, 30000); 
+    }, 120000); 
     
     return () => clearInterval(orchestratorPoll);
   }, [fetchTelemetry]);
 
   // Sync News & AI Intelligence (Balanced Visual Feedback)
+  const [lastAiSyncTime, setLastAiSyncTime] = useState(0);
+  const AI_SYNC_COOLDOWN = 600000; // 10 minutes session cooldown for AI insights to respect TPD limits
+
   const heuristicNewsStr = JSON.stringify(fullState?.current_metrics?.heuristicNews || []);
   useEffect(() => {
     const heuristicNews = fullState?.current_metrics?.heuristicNews || STATION_LOGS;
     
     const syncNeuralCore = async () => {
-      if (isNeuralSyncing) return;
+      // Respect sync cooldown
+      const nowTs = Date.now();
+      if (isNeuralSyncing || (nowTs - lastAiSyncTime < AI_SYNC_COOLDOWN)) {
+        // Just update local news if it changed
+        setIntelligentNews(heuristicNews);
+        return;
+      }
       
       // Update local news immediately
       setIntelligentNews(heuristicNews);
@@ -880,6 +889,7 @@ export default function App() {
 
       setIsNeuralSyncing(true);
       setIsAiProcessing(true);
+      setLastAiSyncTime(nowTs);
       
       try {
         const insights = await analyzeKaspaTelemetry(fullState.current_metrics);

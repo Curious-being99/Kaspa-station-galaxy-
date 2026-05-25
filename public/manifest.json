@@ -1,0 +1,17 @@
+{
+  "name": "Kaspa Galaxy Station",
+  "short_name": "Kaspa Station",
+  "description": "Real-time Kaspa Network Telemetry and Intelligence Station",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020205",
+  "theme_color": "#020205",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
